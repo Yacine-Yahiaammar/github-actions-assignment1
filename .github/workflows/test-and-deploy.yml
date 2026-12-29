@@ -9,9 +9,7 @@ jobs:
             - name: install dependencies
               run: npm ci
             - name: run tests
-              run: npm test \
-                   && npm run lint \
-                   && npm run build
+              run: npm run test && npm run lint && npm run build
 
     deploy:
         runs-on: ubuntu-latest
