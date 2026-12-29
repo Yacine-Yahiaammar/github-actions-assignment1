@@ -1,0 +1,8 @@
+name: Info
+on: issues
+jobs:
+    info:
+        runs-on: ubuntu-latest
+        steps:
+            - name: output github event context
+              run: echo "${{ toJson(github.event) }}"
