@@ -10,6 +10,14 @@ jobs:
               run: npm ci
             - name: run tests
               run: npm run test && npm run lint && npm run build
+            - name: Build Docker Compose
+              run: docker compose build
+            - name: Run and verify Docker Compose
+              run: |
+                  docker compose up -d
+                  sleep 5
+                  curl -f http://localhost:5173
+                  docker compose down   
 
     deploy:
         runs-on: ubuntu-latest
